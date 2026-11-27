@@ -1,0 +1,8 @@
+# Henge client used for benchmark runs. Every result records this ref.
+# No client release is pinned yet. When one is cut, set the tag and the sha256 of the release
+# artifact here, and note it in CHANGELOG.md. Runs while ref is "TBD" are reference-
+# implementation runs (strategies/henge-swarm/SPEC.md).
+repo = "Verafyai/henge"
+package = "apps/client"
+ref = "TBD"
+artifact_sha256 = "TBD"

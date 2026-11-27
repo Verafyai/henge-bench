@@ -1,0 +1,62 @@
+# Synthetic test fixture, not a benchmark.
+[run]
+dataset = "fixture"
+split = "dev"
+seeds = [1, 2, 3]
+strategies = ["single_model", "majority_vote", "debate", "henge_swarm"]
+conditions = ["no_context", "generic_context_equal_length", "henge_bundle"]
+glyphs = ["strategy", "learnings", "governance", "moderation"]
+bundle = "tests/fixtures/bundle-synthetic"
+ece_bins = 10
+
+[members.strong]
+provider = "fake"
+model = "fake-strong"
+
+[[members.pool]]
+id = "m0"
+provider = "fake"
+model = "fake-a"
+
+[[members.pool]]
+id = "m1"
+provider = "fake"
+model = "fake-b"
+
+[[members.pool]]
+id = "m2"
+provider = "fake"
+model = "fake-c"
+
+[[members.pool]]
+id = "m3"
+provider = "fake"
+model = "fake-d"
+
+[[members.pool]]
+id = "m4"
+provider = "fake"
+model = "fake-e"
+
+[debate]
+models = 3
+rounds = 2
+
+[swarm]
+jury_size = 3
+eject_below = 0.5
+eject_min_items = 3
+
+[adversarial]
+condition = "henge_bundle"
+strategies = ["single_model", "majority_vote", "henge_swarm"]
+mode = "flip"
+ks = [0, 1, 2]
+
+[glyph_ablation]
+glyphs = ["strategy", "learnings", "governance", "moderation"]
+ks = [0, 2]
+adversarial_mode = "flip"
+
+[learning_curve]
+strategies = ["single_model", "henge_swarm"]

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "henge-bench/factcheck-answer/1",
+  "type": "object",
+  "required": ["verdict", "confidence"],
+  "properties": {
+    "verdict": {"enum": ["true", "false"]},
+    "confidence": {"type": "number", "minimum": 0.5, "maximum": 1},
+    "rationale": {"type": "string"}
+  }
+}

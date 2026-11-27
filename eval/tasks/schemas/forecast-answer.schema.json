@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "henge-bench/forecast-answer/1",
+  "type": "object",
+  "required": ["p_yes"],
+  "properties": {
+    "p_yes": {"type": "number", "minimum": 0, "maximum": 1},
+    "rationale": {"type": "string"}
+  }
+}

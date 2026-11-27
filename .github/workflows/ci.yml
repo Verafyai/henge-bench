@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.15"
+      - name: Install pinned dependencies
+        run: uv sync --frozen
+      - name: Lint
+        run: |
+          uv run --frozen ruff check .
+          uv run --frozen ruff format --check .
+      - name: Docs have no em or en dashes
+        run: PYTHONPATH=src:eval/scorer:eval/contamination uv run --frozen python -m henge_bench.cli check-docs
+      - name: Tests (fake provider only, no API keys)
+        run: uv run --frozen pytest
+      - name: Leaderboard and paper tables are up to date
+        run: |
+          scripts/run-bench report
+          git diff --exit-code benchmark paper

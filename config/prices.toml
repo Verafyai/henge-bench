@@ -1,0 +1,11 @@
+# Operator price table for providers that do not report metered cost per call.
+# Keys are "provider/model". Values are USD per million tokens, copied from the provider's
+# published price page on the run date, with that URL and date in the comment. Left empty on
+# purpose: the scorer reports cost per correct answer as unavailable rather than guess.
+#
+# [prices."anthropic/<model-id>"]
+# input_per_mtok = <from price page>
+# output_per_mtok = <from price page>
+# source = "<price page URL>, retrieved <YYYY-MM-DD>"
+
+[prices]

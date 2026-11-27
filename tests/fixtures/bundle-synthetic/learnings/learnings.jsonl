@@ -1,0 +1,2 @@
+{"id": "L1", "ts": "2000-01-01T00:00:00Z", "author": "fixture", "kind": "heuristic", "statement": "Synthetic fixture learning one about checking units.", "evidence": "fixture", "source_split": "dev", "signature": null}
+{"id": "L2", "ts": "2000-01-01T00:00:00Z", "author": "fixture", "kind": "heuristic", "statement": "Synthetic fixture learning two about stating assumptions plainly and early in every answer so later readers can check them.", "evidence": "fixture", "source_split": "dev", "signature": null}

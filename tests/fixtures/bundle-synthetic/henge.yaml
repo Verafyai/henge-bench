@@ -1,0 +1,20 @@
+# Synthetic test fixture, not a benchmark.
+henge: "1.0"
+kind: swarm
+id: fixture/synthetic
+version: 0.0.1
+name: Synthetic fixture bundle
+strategies:
+  - id: fixture-strategy
+    path: strategies/fixture-strategy.md
+    applies_to: [worker]
+    status: active
+  - id: fixture-draft
+    path: strategies/fixture-draft.md
+    applies_to: [worker]
+    status: draft
+learnings:
+  path: learnings/
+  format: jsonl
+  append_only: true
+  max_context_tokens: 40

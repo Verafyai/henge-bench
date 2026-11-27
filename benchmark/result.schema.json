@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "henge-bench/result/1",
+  "title": "henge-bench result file (benchmark/results/*.json), written by tooling only",
+  "type": "object",
+  "required": ["result_id", "created_at", "bench_version", "synthetic", "mode", "strategy", "condition", "dataset", "scorer", "runs", "summary"],
+  "properties": {
+    "result_id": {"type": "string"},
+    "synthetic": {"const": false},
+    "mode": {"enum": ["core", "adversarial", "glyph_ablation", "learning_curve", "durability"]},
+    "dataset": {"type": "object", "required": ["id"]},
+    "scorer": {"type": "object", "required": ["version", "digest"]},
+    "runs": {"type": "array", "minItems": 3},
+    "summary": {"type": "object"}
+  }
+}

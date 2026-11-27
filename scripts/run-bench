@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Run henge-bench: strategies x tasks x seeds, score, write benchmark/results/*.json and
+# regenerate the leaderboard and paper tables.
+#
+#   scripts/run-bench                  run the core grid from config/bench.toml, then report
+#   scripts/run-bench run --mode adversarial
+#   scripts/run-bench run --mode glyph_ablation
+#   scripts/run-bench report           regenerate leaderboard and paper tables only
+#   scripts/run-bench <command> --help
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export PYTHONPATH="$ROOT/src:$ROOT/eval/scorer:$ROOT/eval/contamination"
+cd "$ROOT"
+PY=(uv run --frozen python -m henge_bench.cli)
+if [ "$#" -eq 0 ]; then
+  "${PY[@]}" run --mode core
+  "${PY[@]}" report
+  exit 0
+fi
+cmd="$1"
+"${PY[@]}" "$@"
+if [ "$cmd" = "run" ] || [ "$cmd" = "learning-curve" ] || [ "$cmd" = "durability" ]; then
+  "${PY[@]}" report
+fi

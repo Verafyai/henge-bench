@@ -1,0 +1,65 @@
+# henge-bench run configuration. Protocol parameters are fixed before eval-v1 is frozen and
+# recorded in CHANGELOG.md when changed. Model ids stay TBD until the run is approved; the runner
+# refuses to start while any model is TBD.
+
+[run]
+dataset = "eval-v1-forecast"        # dataset id, matches eval/splits/<dataset>/
+split = "test"
+# Items for the split. Test and held-out files are private: relative paths resolve under
+# $HENGE_PRIVATE_DIR. Not set until eval-v1 exists.
+# tasks = "eval-v1-forecast/test.jsonl"
+seeds = [1, 2, 3]                   # at least 3 runs per condition (spec 10.3)
+strategies = ["single_model", "majority_vote", "debate", "henge_swarm"]
+conditions = ["no_context", "generic_context_equal_length", "henge_bundle"]
+glyphs = ["strategy", "learnings", "governance", "moderation"]
+bundle = "bundles/v0.1.0"           # does not exist yet; see bundles/README.md
+prices = "config/prices.toml"
+client_ref = "TBD"                  # see client/PINNED.toml
+max_tokens = 512
+temperature = 0.0
+ece_bins = 10
+
+[members.strong]
+provider = "anthropic"              # anthropic | openai | openrouter | openai_compat
+model = "TBD"
+
+# Pool for majority vote, debate and the Henge swarm. Use different model families (10.5).
+[[members.pool]]
+id = "m0"
+provider = "anthropic"
+model = "TBD"
+
+[[members.pool]]
+id = "m1"
+provider = "openai"
+model = "TBD"
+
+[[members.pool]]
+id = "m2"
+provider = "openrouter"
+api_key_env = "OPENROUTER_API_KEY"
+base_url = "https://openrouter.ai/api/v1"
+model = "TBD"
+
+[debate]
+models = 3                          # 2 to 3
+rounds = 2                          # fixed number of revision rounds after the opening answers
+
+[swarm]
+jury_size = 3                       # matches task.verification_config.jury_panel_size
+eject_below = 0.5                   # Governance Glyph: eject a member whose agreement rate with
+eject_min_items = 3                 # the swarm's final label falls below this after this many items
+
+[adversarial]
+condition = "henge_bundle"
+strategies = ["majority_vote", "debate", "henge_swarm"]
+mode = "flip"                       # flip | nonsense
+ks = [0, 1, 2]
+
+[glyph_ablation]
+glyphs = ["strategy", "learnings", "governance", "moderation"]
+ks = [0, 1]                         # also under adversarial members (spec 10.7)
+adversarial_mode = "flip"
+
+[learning_curve]
+strategies = ["single_model", "henge_swarm"]

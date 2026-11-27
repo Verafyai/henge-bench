@@ -1,0 +1,26 @@
+# Blocked sources for henge-bench runs. One rule per line: a domain (subdomains included) or a
+# domain followed by a path prefix. Archive snapshots of these pages are blocked too.
+# Every blocked hit is logged to benchmark/results/logs/<result_id>.blocked.jsonl.
+# Each fact-check item also blocks its own published fact-check URLs (item.blocked_urls),
+# whatever the publisher. Additions go in CHANGELOG.md under the dataset version.
+
+# Fact-check publishers and aggregators (claims under test have verdicts here).
+politifact.com
+snopes.com
+factcheck.org
+fullfact.org
+leadstories.com
+checkyourfact.com
+truthorfiction.com
+factcheck.afp.com
+reuters.com/fact-check
+apnews.com/hub/ap-fact-check
+toolbox.google.com/factcheck
+datacommons.org/factcheck
+
+# Forecasting platforms (question pages show crowd forecasts and, later, resolutions).
+metaculus.com
+manifold.markets
+polymarket.com
+gjopen.com
+kalshi.com

@@ -1,0 +1,62 @@
+{
+  "headers": {
+    "adversarial": [
+      "Dataset",
+      "Split",
+      "Strategy",
+      "Condition",
+      "Adversary",
+      "k/N",
+      "Accuracy",
+      "Accuracy drop",
+      "Brier",
+      "Brier increase"
+    ],
+    "core": [
+      "Dataset",
+      "Split",
+      "Strategy",
+      "Condition",
+      "Accuracy",
+      "Brier",
+      "ECE",
+      "Cost per correct (USD)"
+    ],
+    "durability": [
+      "Dataset",
+      "Strategy",
+      "Disruption",
+      "Completion rate",
+      "Duplicate submissions",
+      "Added latency (s)"
+    ],
+    "glyph_ablation": [
+      "Dataset",
+      "Split",
+      "k/N",
+      "Variant",
+      "Accuracy",
+      "Brier",
+      "Benefit (accuracy)",
+      "Label"
+    ],
+    "learning_curve": [
+      "Dataset",
+      "Strategy",
+      "Bundle",
+      "Held-out accuracy",
+      "Held-out Brier",
+      "Dev accuracy",
+      "Dev minus held-out"
+    ]
+  },
+  "n_results": 0,
+  "status": "No results yet.",
+  "tables": {
+    "adversarial": [],
+    "core": [],
+    "durability": [],
+    "glyph_ablation": [],
+    "learning_curve": []
+  }
+}
